@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Click a Button to get a Time Based Greeting</h1>
+    <button onclick= "myfunction()" >Try it</button>
+    <p id="hour"></p>
+    <p id="greet"></p>
+
+    <script>
+        function myfunction(){
+            var greeting;
+            var hrx = new Date().getHours();
+            var tm_hrs = new Date().getHours();
+            var tm_mins = new Date().getMinutes();
+            var tm_secs = new Date().getSeconds();
+            
+            console.log(tm_hrs + ":" + tm_mins + ":"+tm_secs);
+
+            if(hrx <= 12){
+                greeting = "Good Morning";
+            }
+            else if((hrx <= 16)&& (hrx > 12)){
+                greeting = "Good Afternoon";
+            }
+            else if((hrx <= 19) && (hrx > 16)) {
+                greeting = "Good Evening";
+            }
+            else {
+                greeting = "Good Night";
+            }
+            // else{
+            //     greeting = "Good Day"
+            // }
+
+            console.log(greeting);
+
+            const pad = n => n.toString().padStart(2, "0");
+
+            document.getElementById("hour").innerHTML = `The Current Time is: ${pad(tm_hrs)}:${pad(tm_mins)}:${pad(tm_secs)} <br>`;
+            document.getElementById("greet").innerHTML = greeting;
+
+            setInterval(myfunction,1)
+        }
+    </script>
+</body>
+</html>
